@@ -1,0 +1,121 @@
+@font-face{font-family:DM;src:url('../fonts/dm-sans/DMSans_400Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('../fonts/dm-sans/DMSans_700Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:Display;src:url('../fonts/manrope/Manrope_700Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url('../fonts/lora/Lora_400Regular_Italic.ttf');font-style:italic;font-display:swap}
+@font-face{font-family:GridMono;src:url('../fonts/dm-mono/DMMono_400Regular.ttf');font-weight:400 700;font-display:swap}
+:root{--bg:#061018;--ink:#f1f6f9;--mut:#a5bbc8;--muted:#a5bbc8;--line:#c3e3f326;--card:#0b1b27;--mint:#68f1d5;--accent:var(--mint);--glass:#071521ed;--gutter:max(4.5vw,calc((100vw - 1540px)/2));color-scheme:dark}
+html{background:var(--bg)}
+body.market,body.atlas{background:radial-gradient(ellipse at 70% 30%,#0f293990,transparent 66%),var(--bg);background-attachment:fixed;font-family:DM,Arial,sans-serif}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,h3,.pcard b,.big,.wcard .stat,.yr b{font-family:Display,DM,sans-serif;letter-spacing:-.035em}
+.kicker,.kick{display:flex;align-items:center;gap:10px;font:12px/1.4 GridMono,monospace;letter-spacing:.135em;text-transform:uppercase;color:var(--mint);margin:0 0 10px}
+.kicker:before,.kick:before{content:"";width:24px;height:1px;background:var(--mint)}
+.top{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(14px,2.25vw,40px);background:#061018e8;backdrop-filter:blur(16px);min-height:74px;padding:11px var(--gutter);border-bottom:1px solid var(--line);font:15px/1.25 DM,Arial,sans-serif;z-index:20}
+.top a{color:#dae7ef;text-decoration:none}.top a:hover,.tabs a.on{color:var(--mint)}
+.top .brand{display:flex;align-items:center;gap:11px;font:700 20px DM,sans-serif;letter-spacing:-.04em;white-space:nowrap;color:var(--ink);flex:none}
+.top .brand svg{width:34px;height:38px;color:var(--mint)}
+.market .top{position:sticky;top:0}
+.market .return{margin-left:auto}
+.top .small{padding:10px 18px;border:1px solid #68f1d566;border-radius:9px;color:var(--mint)}
+#tip{max-width:min(430px,95vw);background:#071b2b;border:1px solid #fff3}
+.market .wrap{max-width:none;padding:36px var(--gutter) 70px}
+.market h1{font-size:clamp(28px,3.1vw,54px);letter-spacing:-.045em;line-height:1.1}
+.market .sub{font-size:16px;line-height:1.5}
+.market .mapcard,.market .seg,.market .chip,.market table{background:var(--card)}
+.market .chip{font-size:14px;padding:9px 14px;color:var(--muted);border-radius:9px}
+.market .chip:hover,.market .seg button:hover{color:var(--mint)}
+.market .seg,.market .seg button{border-radius:9px}.market .seg button{padding:6px 14px}
+.market .seg button.on,.atlas .chip[aria-pressed=true]{background:var(--mint);color:var(--bg)}
+.market .chip.on{color:var(--mint);border-color:#68f1d550;box-shadow:none;background:#68f1d50e}
+.market .controls{margin:25px 0 18px;gap:9px}
+.market .card,.market .mapcard{border-radius:14px}
+.market th{background:#132834;color:var(--mint)}
+.market .tabScroll{overflow-x:auto}
+.market .legend [aria-pressed=true]{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.market .legend span:not([data-r]){cursor:default}
+.market #detail{border-top-color:var(--mint);border-top-width:3px}
+.market .rail{gap:14px}
+.market h3{font:13px GridMono,monospace;letter-spacing:.08em;color:var(--mint)}
+.market .grid{grid-template-columns:minmax(0,1fr) minmax(320px,24%)}
+.market .grid>*,.market .below>*{min-width:0}
+.market .peaks{gap:6px 12px;font-size:14px}
+.market :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.atlas .tabs a{padding:9px 11px;border-radius:8px}
+.atlas .tabs{justify-content:safe center;flex:1 1 auto}
+.atlas .top select{min-height:40px;max-width:175px;font-size:15px;border-radius:9px;background:#0b1b27}
+.atlas .col,.atlas .wtop>div,.atlas .wcard{background:#081a27ed;border-radius:17px}
+.atlas .pcard,.atlas .btn,.atlas .chip{border-radius:10px}
+.atlas .pcard{background:#0c2130dd}.atlas .pcard svg{color:var(--mint)}
+.atlas .pcard b{font-size:20px}.atlas .pcard span{display:block;line-height:1.5}
+.atlas #start .col{border:0;box-shadow:none;padding:0;background:transparent;backdrop-filter:none;width:min(47vw,650px);text-shadow:0px 1px 10px #061018}
+.atlas h1{font-size:clamp(44px,5.2vw,83px);letter-spacing:-.055em;line-height:1.06}
+.atlas h1 em{font:italic 1em/1.04 Lora,serif;letter-spacing:-.06em;color:var(--mint);display:block}
+.atlas #start .kick{margin-bottom:20px}
+.atlas #start .mut{font-size:18px;max-width:490px;color:#c4d8e4}
+.atlas #start .pcards{max-width:555px;margin-top:27px}
+.atlas .snap{padding-inline:var(--gutter);padding-top:94px}
+.atlas #start{background:linear-gradient(90deg,#061018 0%,#061018d4 28%,transparent 65%)}
+.atlas .btn:not(.g){background:var(--mint)}
+#dots{right:1.3vw}#dots a{position:relative;width:36px;min-width:0}#dots a span{position:absolute;right:25px;pointer-events:none}
+#dots a.on i{background:var(--mint);border-color:var(--mint)}
+#altGrid,#altMap{position:fixed;z-index:0;pointer-events:none;transition:opacity .7s;top:50%;transform:translateY(-50%)}
+#altGrid{width:78vw;left:29%;mask-image:radial-gradient(ellipse closest-side,#000 77%,transparent 128%)}
+#altMap{opacity:0;right:6%;width:min(50vw,83vh);height:auto;max-height:62vh;filter:drop-shadow(0 14px 20px #0008)}
+#altMap path{transition:fill .4s}
+.atlas:is([data-view=grid],[data-view=region],[data-view=spot],[data-view=cal]) #altMap{opacity:1}
+.atlas:is([data-view=grid],[data-view=region],[data-view=spot],[data-view=cal]) #altGrid{opacity:0}
+.atlas:is([data-view=grid],[data-view=region]) #altMap{width:min(39vw,54vh);top:95px;transform:none;max-height:35vh}
+.atlas .wide .wtop>div{max-width:50%}
+.atlas.noGPU .snap.wide{gap:max(20px,calc(35vh - 155px))}
+.atlas .wcard{padding:18px}
+.atlas .wcard .stat{font-size:clamp(27px,2.3vw,40px)}
+@media(max-width:1240px){
+ .top{gap:16px}.atlas .tabs a{font-size:14px;padding:9px 8px}
+ .market .chip.dl{margin-left:0}.market .wrap header{align-items:start}
+ .market .ref{text-align:left}.market .grid{grid-template-columns:minmax(0,1fr) 320px}
+ .atlas #start .pcards{grid-template-columns:1fr 1fr}.atlas .pcard{padding:16px}
+}
+@media(max-width:1050px){
+ .market .grid{grid-template-columns:minmax(0,1fr)}.market .rail{display:grid;grid-template-columns:1fr 1fr}
+ .market .wrap{padding-top:27px}
+ .atlas .top{flex-wrap:wrap;gap:3px;padding:7px var(--gutter)}.atlas .tabs{order:3;width:100%;display:flex;flex:1 1 100%}
+ .atlas .snap{padding-top:116px}.atlas .top select{min-height:36px}
+}
+@media(max-width:900px){
+ .atlas .snap{padding-top:46svh}.atlas .snap.wide{padding-top:115px}
+ .atlas #start .col{width:100%;max-width:640px}.atlas #start{background:linear-gradient(0deg,#061018 43%,transparent 70%)}
+ .atlas #start .mut{font-size:16px}.atlas #start .kick{font-size:11px;margin-bottom:11px}
+ #altGrid{width:min(125vw,83vh);left:50%;transform:translate(-50%,-50%);top:31vh}
+ #altMap{right:10%;top:29vh;width:80%;max-height:32vh}
+ #dots{display:none}
+ .atlas .wide .wtop>div{max-width:100%;padding:16px}
+ .atlas:is([data-view=grid],[data-view=region]) #altMap{display:none}
+ .atlas.noGPU .snap.wide{gap:18px;justify-content:center}
+}
+@media(max-width:760px){
+ .market .rail{grid-template-columns:1fr}.top .cross{display:none}
+ .top{gap:10px;min-height:62px}.top .brand{font-size:17px;gap:6px}.top .brand svg{width:29px}
+ .market .wrap header{gap:10px}.market .ref{font-size:13px}.market .chip{font-size:12px;padding:8px 10px}
+ .market .seg{width:100%}.market .seg button{flex:1;padding:8px 4px;font-size:14px}
+ .market .legend{font-size:13px;gap:12px}.market .mapcard{padding:7px}.market .legend .grp{width:100%}
+ .market .controls{gap:6px;margin:17px 0 12px}.market .top a:not(.brand){font-size:13px}
+ .market .top .small{padding:8px 11px}.market .card{padding:15px}
+ .atlas .top select{max-width:42%;font-size:14px;padding:5px 9px}.atlas .pcard b{font-size:16px;margin:5px 0}
+ .atlas .pcard span{font-size:13px}.atlas .pcard{padding:13px}.atlas .pcard svg{width:25px;height:25px}
+ .atlas .tabs a{padding:8px 10px}.atlas .tabs{margin-inline:-4px}
+ .atlas .col{padding:18px}.atlas .snap{padding-bottom:25px}.atlas .cards{padding:3px 3px 12px}
+ .atlas .wcard{padding:16px}.atlas .wcard .stat{font-size:28px}
+}
+@media(max-width:390px){.market .small{display:none}.atlas .top .brand{font-size:16px}}
+@media(max-height:600px){.atlas .snap{padding-top:120px}.atlas #start .col{padding:18px;background:#061018cd}}
+@media print{.top{display:none}.market,.market .card,.market .mapcard,.market table,.market th{background:white!important;color:black;--muted:#222;--mint:#155b4d;--ink:black;--accent:#19495e}.market .grid{display:block}}
+.market #exportNote:not(:empty){text-align:right;font-size:14px;color:var(--muted);margin:0 0 14px}
+.market .mapscroll{max-width:100%;position:relative;overflow:auto;border-radius:11px}
+.market .mapZoom{display:none}
+.market.enlarge #map{width:1220px;max-width:none}
+.market.enlarge .mapscroll{max-height:min(65svh,780px)}
+.market .chip[aria-pressed=true]{color:var(--mint)}
+.atlas .backlink{color:var(--mint);border-right:1px solid var(--line);border-radius:0}
+.atlas.noMap #altGrid{opacity:1}
+@media(max-width:1190px){.market .mapZoom{display:inline-block}}
+@media(max-width:480px){.atlas .top .brand{font-size:16px}.atlas .top .brand svg{width:24px}}
