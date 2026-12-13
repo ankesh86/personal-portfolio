@@ -32,6 +32,7 @@ I'm a power systems analyst working on U.S. grid infrastructure, interconnection
 
 - Email: [ak.email86@gmail.com](mailto:ak.email86@gmail.com)
 - LinkedIn: [linkedin.com/in/ankeshkumar88](https://www.linkedin.com/in/ankeshkumar88)
+- ResearchGate: [researchgate.net/profile/Ankesh-Kumar-7](https://www.researchgate.net/profile/Ankesh-Kumar-7)
 
 ---
 
